@@ -15,14 +15,14 @@ USER 0
 RUN apk add -U --no-cache \
       jemalloc=5.3.0-r6 \
       bash=5.3.9-r1 \
-      busybox=1.37.0-r31 \
+      busybox=1.37.0-r32 \
       gcompat=1.1.0-r4 \
       imagemagick=7.1.2.35-r0 \
       libxslt=1.1.43-r4 \
       postgresql17-client=17.12-r0 \
       sqlite=3.53.4-r0 \
       shared-mime-info=2.4-r7 \
-      ssl_client=1.37.0-r31 \
+      ssl_client=1.37.0-r32 \
       tzdata=2026f-r0 && \
     apk add -U --no-cache --virtual build-dependencies \
       build-base=0.5-r4 \
@@ -31,7 +31,7 @@ RUN apk add -U --no-cache \
       git=2.54.1-r0 \
       libjpeg-turbo-dev=3.1.3-r0 \
       libxslt-dev=1.1.43-r4 \
-      libxml2-dev=2.13.9-r3 \
+      libxml2-dev=2.13.9-r5 \
       postgresql17-dev=17.12-r0 \
       sqlite-dev=3.53.4-r0 \
       nodejs=24.22.3-r0 \
