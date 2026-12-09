@@ -13,7 +13,6 @@ RSpec.describe "File tree duplicate column", type: :system, js: true do
   end
 
   before do
-    driven_by :cuprite
     sign_in user
     visit volume_path(volume)
     expect(page).to have_selector("#tree .wb-row", minimum: 1)

@@ -93,6 +93,31 @@ bin/dev
 
 ## Running the Tests
 
+* Build the CSS once before running the specs (CI runs `bin/rails assets:precompile` instead):
+
+```bash
+bin/rails dartsass:build
+```
+
 * Run `bundle exec rspec` to run the test suite.
+
+* System specs tagged `js: true` run in headless Chrome via [Cuprite](https://github.com/rubycdp/cuprite), configured
+  in `spec/rails_helper.rb`. All other system specs use the faster `rack_test` driver.
+
+* No ChromeDriver is needed; Cuprite talks to a locally installed Chrome directly. If Chrome is in a nonstandard
+  location, point to it with `BROWSER_PATH`:
+
+```bash
+BROWSER_PATH=/path/to/chrome bundle exec rspec
+```
+
+* To watch a JavaScript spec run in a visible browser, turn headless mode off and slow each step down (in seconds):
+
+```bash
+HEADLESS=false SLOWMO=0.5 bundle exec rspec spec/system/file_tree_spec.rb
+```
+
+* When a system spec fails, a screenshot is saved to `tmp/capybara/`. In CI these are uploaded as the `capybara-screenshots`
+  workflow artifact.
 
 * Run `bundle exec rubocop` to run the linter. Add the -A flag to autocorrect: `bundle exec rubocop -A` 

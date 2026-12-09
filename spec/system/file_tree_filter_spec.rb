@@ -4,7 +4,6 @@ require "rails_helper"
 
 RSpec.describe "file tree filtering", type: :system, js: true do
   before do
-    driven_by :cuprite
     sign_in user
   end
 

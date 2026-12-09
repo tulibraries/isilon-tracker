@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Wunderbaum folder vs asset rendering", type: :system do
+RSpec.describe "Wunderbaum folder vs asset rendering", type: :system, js: true do
   let!(:volume) { create(:volume, name: "TestVol") }
   let!(:root_folder) do
     create(
@@ -22,7 +22,6 @@ RSpec.describe "Wunderbaum folder vs asset rendering", type: :system do
   let!(:user) { create(:user, email: "tester@temple.edu") }
 
   before do
-    driven_by :cuprite
     sign_in user
   end
 

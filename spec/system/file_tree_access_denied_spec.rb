@@ -2,11 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Volume File Tree Access Denied", type: :system do
-  before do
-    driven_by :cuprite
-  end
-
+RSpec.describe "Volume File Tree Access Denied", type: :system, js: true do
   let!(:user) do
     user = FactoryBot.create(:user)
   end

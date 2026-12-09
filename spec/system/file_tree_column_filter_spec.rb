@@ -104,7 +104,6 @@ RSpec.describe "File tree column filters", type: :system, js: true do
   end
 
   before do
-    driven_by :cuprite
     sign_in user
     visit volume_path(volume)
     expect(page).to have_selector("div#tree .wb-row", minimum: 1)
