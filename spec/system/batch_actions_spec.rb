@@ -16,8 +16,6 @@ RSpec.describe "Batch Actions", type: :system, js: true do
   let!(:asset_1) { FactoryBot.create(:isilon_asset, parent_folder: folder) }
   let!(:asset_2) { FactoryBot.create(:isilon_asset, parent_folder: folder) }
 
-  before { driven_by :cuprite }
-
   def visit_volume_page
     sign_in user
     visit volume_path(volume)

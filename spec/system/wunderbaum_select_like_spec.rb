@@ -2,9 +2,8 @@
 
 require "rails_helper"
 
-RSpec.describe "Wunderbaum select-like columns", type: :system do
+RSpec.describe "Wunderbaum select-like columns", type: :system, js: true do
   before do
-    driven_by :cuprite
     sign_in user
   end
 

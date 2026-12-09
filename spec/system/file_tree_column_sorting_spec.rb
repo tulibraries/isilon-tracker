@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Volume file tree column sorting", type: :system do
+RSpec.describe "Volume file tree column sorting", type: :system, js: true do
   let!(:user)   { create(:user, email: "tester@temple.edu") }
   let!(:volume) { create(:volume) }
 
@@ -31,7 +31,6 @@ RSpec.describe "Volume file tree column sorting", type: :system do
   end
 
   before do
-    driven_by(:cuprite)
     sign_in user
     visit volume_path(volume)
   end

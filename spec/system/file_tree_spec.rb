@@ -16,7 +16,6 @@ RSpec.describe "Volume File Tree", type: :system, js: true do
   end
 
   before do
-    driven_by :cuprite
     sign_in user
   end
 

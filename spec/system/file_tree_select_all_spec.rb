@@ -2,7 +2,7 @@
 
 require "rails_helper"
 
-RSpec.describe "Volume file tree select all", type: :system do
+RSpec.describe "Volume file tree select all", type: :system, js: true do
   let!(:user)   { create(:user, email: "tester@temple.edu") }
   let!(:volume) { create(:volume) }
   let!(:root) do
@@ -38,7 +38,6 @@ RSpec.describe "Volume file tree select all", type: :system do
   end
 
   before do
-    driven_by(:cuprite)
     sign_in user
     visit volume_path(volume)
   end

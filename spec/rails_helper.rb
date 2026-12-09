@@ -10,6 +10,24 @@ abort("The Rails environment is running in production mode!") if Rails.env.produ
 # return unless Rails.env.test?
 require "rspec/rails"
 require "capybara/rspec"
+require "capybara/cuprite"
+
+Capybara.javascript_driver = :cuprite_chrome
+Capybara.default_max_wait_time = 5
+
+# Not named :cuprite, because Rails' driven_by replaces a driver with that name with its own defaults.
+# Set HEADLESS=false to watch the browser locally; SLOWMO (seconds) slows each step.
+Capybara.register_driver :cuprite_chrome do |app|
+  Capybara::Cuprite::Driver.new(
+    app,
+    process_timeout: 20,
+    timeout: 10,
+    window_size: [ 1200, 800 ],
+    headless: ENV["HEADLESS"] != "false",
+    slowmo: ENV["SLOWMO"]&.to_f
+  )
+end
+
 Dir[Rails.root.join("spec/support/**/*.rb")].sort.each { |f| require f }
 # Add additional requires below this line. Rails is not loaded until this point!
 include Warden::Test::Helpers
@@ -74,4 +92,12 @@ RSpec.configure do |config|
   config.filter_rails_from_backtrace!
   # arbitrary gems may also be filtered via:
   # config.filter_gems_from_backtrace("gem name")
+
+  config.before(:each, type: :system) do
+    driven_by :rack_test
+  end
+
+  config.before(:each, type: :system, js: true) do
+    driven_by :cuprite_chrome
+  end
 end

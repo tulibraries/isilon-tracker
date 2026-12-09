@@ -4,7 +4,6 @@ require "rails_helper"
 
 RSpec.describe "Session Timeout", type: :system, js: true do
   before do
-    driven_by :cuprite
     visit new_user_session_path
     page.find("#flash-messages[data-controller*='session-timeout']", visible: :all)
   end
