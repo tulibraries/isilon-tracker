@@ -34,7 +34,7 @@ RUN apk add -U --no-cache \
       libxml2-dev=2.13.9-r5 \
       postgresql17-dev=17.12-r1 \
       sqlite-dev=3.54.1-r0 \
-      nodejs=26.13.1-r1 \
+      nodejs=26.15.0-r1 \
       yarn=1.22.22-r1 && \
     if [ "${RAILS_ENV}" = "production" ]; then bundle config set --local without "development test"; fi && \
     bundle install --jobs=8 && \
