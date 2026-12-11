@@ -210,24 +210,35 @@ module SyncService
       end
 
       def notes_update_sql
-        quoted_note = ActiveRecord::Base.connection.quote(CONTENTDM_FILENAME_MATCH_NOTE)
-        contains_note_sql = note_contains_sql(quoted_note)
+        connection = ActiveRecord::Base.connection
 
-        Arel.sql(<<~SQL.squish)
-          CASE
-            WHEN notes IS NULL OR TRIM(notes) = '' THEN #{quoted_note}
-            WHEN #{contains_note_sql} = 0 THEN notes || '; ' || #{quoted_note}
-            ELSE notes
-          END
-        SQL
-      end
+        sql_template =
+          if connection.adapter_name.downcase.include?("postgres")
+            <<~SQL.squish
+              CASE
+                WHEN notes IS NULL OR TRIM(notes) = '' THEN :note
+                WHEN strpos(notes, :note) = 0 THEN notes || '; ' || :note
+                ELSE notes
+              END
+            SQL
+          else
+            <<~SQL.squish
+              CASE
+                WHEN notes IS NULL OR TRIM(notes) = '' THEN :note
+                WHEN instr(notes, :note) = 0 THEN notes || '; ' || :note
+                ELSE notes
+              END
+            SQL
+          end
 
-      def note_contains_sql(quoted_note)
-        if ActiveRecord::Base.connection.adapter_name.downcase.include?("postgres")
-          "strpos(notes, #{quoted_note})"
-        else
-          "instr(notes, #{quoted_note})"
-        end
+        sanitized_sql = ActiveRecord::Base.sanitize_sql_array(
+          [
+            sql_template,
+            { note: CONTENTDM_FILENAME_MATCH_NOTE }
+          ]
+        )
+
+        Arel.sql(sanitized_sql)
       end
   end
 end
