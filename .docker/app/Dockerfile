@@ -17,7 +17,7 @@ RUN apk add -U --no-cache \
       bash=5.3.9-r2 \
       busybox=1.38.0-r9 \
       gcompat=1.1.0-r5 \
-      imagemagick=7.1.2.36-r0 \
+      imagemagick=7.1.2.37-r0 \
       libxslt=1.1.43-r4 \
       postgresql17-client=17.12-r1 \
       sqlite=3.54.1-r0 \
