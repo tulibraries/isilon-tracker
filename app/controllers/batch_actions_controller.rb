@@ -268,19 +268,24 @@ class BatchActionsController < ApplicationController
       ids = folder_ids.map(&:to_i).reject(&:zero?).uniq
       return [] if ids.empty?
 
-      volume_id = @volume.id
-
-      sql = <<~SQL.squish
+      sql_template = <<~SQL.squish
         WITH RECURSIVE descendants AS (
           SELECT id FROM isilon_folders
-          WHERE id IN (#{ids.join(",")}) AND volume_id = #{volume_id}
+          WHERE id IN (:folder_ids) AND volume_id = :volume_id
           UNION ALL
           SELECT f.id FROM isilon_folders f
           INNER JOIN descendants d ON f.parent_folder_id = d.id
-          WHERE f.volume_id = #{volume_id}
+          WHERE f.volume_id = :volume_id
         )
         SELECT id FROM descendants
       SQL
+
+      sql = ActiveRecord::Base.sanitize_sql_array(
+        [
+          sql_template,
+          { folder_ids: ids, volume_id: @volume.id }
+        ]
+      )
 
       ActiveRecord::Base.connection.exec_query(sql).rows.flatten.map(&:to_i).uniq
     end

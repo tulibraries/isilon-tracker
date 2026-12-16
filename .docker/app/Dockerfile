@@ -17,10 +17,10 @@ RUN apk add -U --no-cache \
       bash=5.3.9-r2 \
       busybox=1.38.0-r9 \
       gcompat=1.1.0-r5 \
-      imagemagick=7.1.2.36-r0 \
+      imagemagick=7.1.2.37-r0 \
       libxslt=1.1.43-r4 \
       postgresql17-client=17.12-r1 \
-      sqlite=3.54.1-r0 \
+      sqlite=3.54.1-r1 \
       shared-mime-info=2.4-r7 \
       ssl_client=1.38.0-r9 \
       tzdata=2026f-r0 && \
@@ -33,7 +33,7 @@ RUN apk add -U --no-cache \
       libxslt-dev=1.1.43-r4 \
       libxml2-dev=2.13.9-r5 \
       postgresql17-dev=17.12-r1 \
-      sqlite-dev=3.54.1-r0 \
+      sqlite-dev=3.54.1-r1 \
       nodejs=26.15.0-r1 \
       yarn=1.22.22-r1 && \
     if [ "${RAILS_ENV}" = "production" ]; then bundle config set --local without "development test"; fi && \
