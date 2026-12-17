@@ -43,8 +43,7 @@ RSpec.describe "Volume file tree select all", type: :system, js: true do
   end
 
   it "shows inactive tooltip when no filter is active" do
-    button = find("#select-all", visible: true)
-    expect(button[:title]).to eq("Select all filtered results")
+    button = find("#select-all[title='Select all filtered results']")
     button.click
     expect(page).to have_no_css(".wb-row.wb-selected", wait: 5)
   end
